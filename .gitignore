@@ -1,0 +1,9 @@
+build/
+.idea/
+.DS_Store
+.DS_STORE
+
+notes.txt
+.clang-format
+
+resources/textures/

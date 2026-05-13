@@ -11,10 +11,23 @@
 #include <fstream>
 #include <string>
 
-#define ASSERT(x) if ((!x)) __builtin_debugtrap()
+#if defined(_MSC_VER)
+    #define RCS_DEBUG_BREAK() __debugbreak()
+#elif defined(__has_builtin) && __has_builtin(__builtin_debugtrap)
+    #define RCS_DEBUG_BREAK() __builtin_debugtrap()
+#else
+    #include <csignal>
+    #define RCS_DEBUG_BREAK() std::raise(SIGTRAP)
+#endif
+
+#ifndef __FILE_NAME__
+    #define __FILE_NAME__ __FILE__
+#endif
+
+#define ASSERT(x) if (!(x)) RCS_DEBUG_BREAK()
 #define GLCall(x) GLClearError();                           \
     x;                                                      \
-    ASSERT(GLLogCall(__FILE_NAME__, #x, __LINE__))          \
+    ASSERT(GLLogCall(__FILE_NAME__, #x, __LINE__))
 
 void GLClearError();
 bool GLLogCall(const char* filename, const char* func, int line);

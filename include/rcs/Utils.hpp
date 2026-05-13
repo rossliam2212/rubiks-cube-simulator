@@ -7,7 +7,7 @@
 #ifndef RCS_UTILS_HPP
 #define RCS_UTILS_HPP
 
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <fstream>
 #include <string>
 

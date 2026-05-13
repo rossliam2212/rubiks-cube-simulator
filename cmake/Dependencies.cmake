@@ -15,11 +15,6 @@ function(setup_dependencies)
         CPMAddPackage("gh:glfw/glfw#3.4")
     endif()
 
-    find_package(GLEW QUIET)
-    if (NOT GLEW_FOUND)
-        CPMAddPackage("gh:nigels-com/glew#glew-2.2.0" SOURCE_SUBDIR build/cmake)
-    endif()
-
     find_package(glm QUIET)
     if (NOT glm_FOUND)
         CPMAddPackage("gh:g-truc/glm#1.0.1")

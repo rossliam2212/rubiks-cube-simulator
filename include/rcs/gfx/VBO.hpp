@@ -7,7 +7,7 @@
 #ifndef RCS_VBO_HPP
 #define RCS_VBO_HPP
 
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <glm/glm.hpp>
 #include <vector>
 

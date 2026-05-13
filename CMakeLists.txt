@@ -8,7 +8,7 @@ project(
     RubiksCubeSimulator
     VERSION 1.0.0
     DESCRIPTION "A 3D Rubik's Cube Simulator"
-    LANGUAGES CXX
+    LANGUAGES CXX C
 )
 
 set(LIB_NAME  rcs-lib)

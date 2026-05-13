@@ -7,7 +7,7 @@
 #ifndef RCS_WINDOW_HPP
 #define RCS_WINDOW_HPP
 
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
 namespace rcs::gfx {

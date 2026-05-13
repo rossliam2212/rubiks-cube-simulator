@@ -7,7 +7,7 @@
 #ifndef RCS_IBO_HPP
 #define RCS_IBO_HPP
 
-#include <GL/glew.h>
+#include <glad/glad.h>
 #include <vector>
 
 #include "Utils.hpp"

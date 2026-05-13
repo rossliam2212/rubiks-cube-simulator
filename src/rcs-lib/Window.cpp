@@ -82,14 +82,13 @@ namespace rcs::gfx {
 
         glfwMakeContextCurrent(window);
 
-        glewExperimental = GL_TRUE;
-        if (glewInit() != GLEW_OK) {
-            spdlog::error("GLEW initialization failed.");
+        if (!gladLoadGLLoader(reinterpret_cast<GLADloadproc>(glfwGetProcAddress))) {
+            spdlog::error("GLAD initialization failed.");
             glfwDestroyWindow(window);
             glfwTerminate();
             return;
         }
-        spdlog::debug("GLEW initialized successfully.");
+        spdlog::debug("GLAD initialized successfully.");
         spdlog::debug("Using OpenGL version :: {}", *(glGetString(GL_VERSION)));
 
         glEnable(GL_DEPTH_TEST);

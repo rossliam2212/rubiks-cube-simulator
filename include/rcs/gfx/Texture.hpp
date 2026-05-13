@@ -7,7 +7,7 @@
 #ifndef RCS_TEXTURE_HPP
 #define RCS_TEXTURE_HPP
 
-#include <GL/glew.h>
+#include <glad/glad.h>
 
 #include "stb-image/stb_image.h"
 #include "Utils.hpp"

@@ -1,4 +1,5 @@
 set(LIB_SOURCES
+    ${PROJECT_SOURCE_DIR}/lib/glad/src/glad.c
     Cube.cpp
     RubiksCube.cpp
     UILayer.cpp
@@ -23,6 +24,7 @@ set(LIB_SOURCES
 set(LIB_INCLUDES
     ${PROJECT_SOURCE_DIR}/include/rcs
     ${PROJECT_SOURCE_DIR}/lib
+    ${PROJECT_SOURCE_DIR}/lib/glad/include
     ${CMAKE_BINARY_DIR}/configured_files/include
 )
 
@@ -34,7 +36,6 @@ target_link_libraries(${LIB_NAME} PUBLIC
     spdlog::spdlog
     OpenGL::GL
     glfw
-    GLEW::GLEW
     glm::glm
 )
 

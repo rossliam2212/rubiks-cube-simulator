@@ -85,16 +85,20 @@ void UILayer::onRender() {
     // Move buttons — one per face, CW by default, CCW when Shift is held
     struct Move {
         const char* label;
+        ImVec4 color;
+        ImVec4 colorHover;
         std::function<void(bool)> fn;
     };
 
+    // Colours match the face sticker colours defined in RubiksCube.cpp
+    // Hover is a lightened version of the base colour
     const Move moves[] = {
-        { "FRONT", [&](bool cw) { cube->rotateZ( 1, cw); } },
-        { "BACK",  [&](bool cw) { cube->rotateZ(-1, cw); } },
-        { "RIGHT", [&](bool cw) { cube->rotateX( 1, cw); } },
-        { "LEFT",  [&](bool cw) { cube->rotateX(-1, cw); } },
-        { "UP",    [&](bool cw) { cube->rotateY( 1, cw); } },
-        { "DOWN",  [&](bool cw) { cube->rotateY(-1, cw); } },
+        { "FRONT", {0.18f, 0.70f, 0.18f, 1.f}, {0.30f, 0.85f, 0.30f, 1.f}, [&](bool cw) { cube->rotateZ( 1, cw); } },
+        { "BACK",  {0.00f, 0.00f, 1.00f, 1.f}, {0.20f, 0.20f, 1.00f, 1.f}, [&](bool cw) { cube->rotateZ(-1, cw); } },
+        { "RIGHT", {0.90f, 0.10f, 0.10f, 1.f}, {1.00f, 0.25f, 0.25f, 1.f}, [&](bool cw) { cube->rotateX( 1, cw); } },
+        { "LEFT",  {1.00f, 0.50f, 0.00f, 1.f}, {1.00f, 0.65f, 0.20f, 1.f}, [&](bool cw) { cube->rotateX(-1, cw); } },
+        { "UP",    {0.85f, 0.85f, 0.85f, 1.f}, {1.00f, 1.00f, 1.00f, 1.f}, [&](bool cw) { cube->rotateY( 1, cw); } },
+        { "DOWN",  {0.80f, 0.80f, 0.00f, 1.f}, {0.95f, 0.95f, 0.15f, 1.f}, [&](bool cw) { cube->rotateY(-1, cw); } },
     };
 
     constexpr int moveCount = 6;
@@ -108,8 +112,12 @@ void UILayer::onRender() {
         const float labelW = ImGui::CalcTextSize(moves[i].label).x;
         ImGui::SetCursorPosX(ImGui::GetCursorPosX() + (btnW - labelW) * 0.5f);
         ImGui::TextUnformatted(moves[i].label);
+        ImGui::PushStyleColor(ImGuiCol_Button,        moves[i].color);
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, moves[i].colorHover);
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive,  moves[i].color);
         if (ImGui::Button(shiftHeld ? "CCW" : "CW", {btnW, btnH}))
             moves[i].fn(!shiftHeld);
+        ImGui::PopStyleColor(3);
         ImGui::EndGroup();
         ImGui::PopID();
     }
